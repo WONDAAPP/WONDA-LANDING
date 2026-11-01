@@ -399,7 +399,7 @@
 
     <section class="clause" id="what-we-collect">
       <div class="clause-head"><span class="clause-num">02</span><h2>Information we collect</h2></div>
-      <p>We collect only what's needed to run the booking service. No advertising or analytics trackers are used in the app.</p>
+      <p>We collect only what's needed to run the booking service. No advertising or analytics trackers are used in the app. On the wonda.dog website we count visits with Cloudflare Web Analytics, which uses no cookies and does not identify you: it records that a page was viewed, the page, the country and device type, and where the visit came from (for example a search engine or a social link), nothing more.</p>
       <table class="subtable">
         <tr><th>Category</th><th>What it includes</th><th>When it's collected</th></tr>
         <tr><td>Account details</td><td>Email address and password (stored as a secure hash — we never see your plain-text password)</td><td>When you sign up or log in</td></tr>
@@ -442,6 +442,7 @@
         <tr><td>Supabase</td><td>Account authentication and storage</td><td>Runs sign-up, login and account deletion</td></tr>
         <tr><td>Stripe</td><td>Payment processing and refunds</td><td>PCI-DSS certified; WONDA never sees full card numbers</td></tr>
         <tr><td>Resend</td><td>Transactional email delivery</td><td>Sends confirmations, session reminders and, to field owners, booking notifications</td></tr>
+        <tr><td>Cloudflare</td><td>Website visit counting (wonda.dog only)</td><td>Cookie-free; no personal data or IP addresses are stored</td></tr>
       </table>
       <p>We may also disclose information where required by law, or to protect the rights, safety or property of WONDA, our users, or others.</p>
     </section>
@@ -499,4 +500,6 @@
 
 </div>
 
+<!-- Cloudflare Web Analytics: counts visits without cookies or personal data -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f823c290bc1548c49fb83c562155ab9a"}'></script>
 </body></html>
