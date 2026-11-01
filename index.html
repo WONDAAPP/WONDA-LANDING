@@ -734,6 +734,203 @@
     nav.top{flex-wrap:wrap;row-gap:10px;}
     .navlinks{width:100%;justify-content:flex-start;gap:6px 16px;}
   }
+
+  /* ---- Meadow backdrop (draft, Nov 2026) ----
+     Depth behind the page: soft green and gold blooms that drift very slowly,
+     a faint dot grid and paper grain, and gentle tinted bands between
+     sections. Nothing in front of it — text, cards, buttons, animations —
+     is touched. Blooms stop moving under Reduce Motion. */
+  :root{
+    --bg:#F6F4EC;
+    --bloom-green:rgba(46,125,79,0.24);
+    --bloom-gold:rgba(233,196,106,0.42);
+    --bloom-mint:rgba(127,204,158,0.26);
+    --grid-dot:rgba(27,67,50,0.11);
+    --tint-mint:rgba(46,125,79,0.07);
+    --tint-gold:rgba(233,196,106,0.16);
+    --glass:rgba(255,255,255,0.72);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bloom-green:rgba(127,204,158,0.13);
+      --bloom-gold:rgba(233,196,106,0.11);
+      --bloom-mint:rgba(127,204,158,0.09);
+      --grid-dot:rgba(255,255,255,0.07);
+      --tint-mint:rgba(127,204,158,0.05);
+      --tint-gold:rgba(233,196,106,0.06);
+      --glass:rgba(23,37,29,0.72);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bloom-green:rgba(127,204,158,0.13);
+    --bloom-gold:rgba(233,196,106,0.11);
+    --bloom-mint:rgba(127,204,158,0.09);
+    --grid-dot:rgba(255,255,255,0.07);
+    --tint-mint:rgba(127,204,158,0.05);
+    --tint-gold:rgba(233,196,106,0.06);
+    --glass:rgba(23,37,29,0.72);
+  }
+  body{position:relative;}
+  body::before{
+    content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;
+    background:
+      linear-gradient(180deg, var(--bloom-green), transparent 34%),
+      radial-gradient(40% 34% at 10% 6%, var(--bloom-green), transparent 72%),
+      radial-gradient(32% 28% at 90% 12%, var(--bloom-gold), transparent 72%),
+      radial-gradient(38% 34% at 80% 80%, var(--bloom-mint), transparent 72%),
+      radial-gradient(28% 26% at 16% 88%, var(--bloom-gold), transparent 72%);
+    filter:blur(30px);
+    animation:bloomDrift 36s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:radial-gradient(var(--grid-dot) 1px, transparent 1.4px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:26px 26px, 180px 180px;
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.45) 45%, rgba(0,0,0,.95));
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.45) 45%, rgba(0,0,0,.95));
+  }
+  @keyframes bloomDrift{
+    from{transform:translate3d(-2%,-1.5%,0) scale(1);}
+    to{transform:translate3d(2.5%,2%,0) scale(1.07);}
+  }
+  @media (prefers-reduced-motion: reduce){ body::before{animation:none;} }
+
+  /* Tinted bands with feathered edges, so sections read as a rhythm rather than one flat sheet. */
+  section.pocket{background:linear-gradient(180deg, transparent, var(--tint-mint) 16%, var(--tint-mint) 84%, transparent);}
+  section.appshow{background:linear-gradient(180deg, transparent, var(--tint-gold) 18%, var(--tint-gold) 82%, transparent);}
+  section.explore{background:linear-gradient(180deg, transparent, var(--tint-mint) 20%, var(--tint-mint) 80%, transparent);}
+  section.trust{background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+  .host-card, .switch-card{box-shadow:0 36px 70px -34px rgba(27,67,50,0.6), 0 0 0 1px rgba(233,196,106,0.18);}
+  footer{background:linear-gradient(180deg, transparent, var(--tint-mint));}
+
+  /* ---- Field scene behind the top of the page ---- */
+  .skyline{
+    position:relative;
+    color:#F7F5F0;
+    background:
+      radial-gradient(60% 46% at 72% 58%, rgba(233,196,106,0.55), rgba(233,196,106,0.14) 45%, transparent 70%),
+      linear-gradient(180deg, #0B1812 0%, #11261B 42%, #1B4332 78%, #163A2A 100%);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .skyline-scene{position:absolute;inset:0;z-index:0;pointer-events:none;}
+  .skyline .sun{
+    position:absolute;left:68%;top:72%;width:min(62vw,760px);aspect-ratio:1;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(247,224,150,0.95), rgba(233,196,106,0.5) 26%, rgba(233,196,106,0.12) 48%, transparent 64%);
+    filter:blur(14px);
+  }
+  /* warm haze along the horizon, behind the hills */
+  .skyline-scene::before{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(200px,34vw,380px);
+    background:linear-gradient(180deg, transparent, rgba(233,196,106,0.28) 70%, rgba(233,196,106,0.4));
+  }
+  .skyline .hills{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:clamp(140px,26vw,300px);object-fit:fill;}
+  .skyline .grass{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:clamp(28px,5vw,58px);object-fit:fill;opacity:.95;}
+  .skyline .specks{
+    position:absolute;inset:0;
+    background-image:
+      radial-gradient(2px 2px at 12% 30%, rgba(244,217,140,.9), transparent 60%),
+      radial-gradient(1.5px 1.5px at 28% 62%, rgba(244,217,140,.8), transparent 60%),
+      radial-gradient(2px 2px at 44% 24%, rgba(244,217,140,.7), transparent 60%),
+      radial-gradient(1.5px 1.5px at 58% 70%, rgba(244,217,140,.9), transparent 60%),
+      radial-gradient(2.5px 2.5px at 80% 36%, rgba(244,217,140,.8), transparent 60%),
+      radial-gradient(1.5px 1.5px at 90% 64%, rgba(244,217,140,.9), transparent 60%),
+      radial-gradient(2px 2px at 20% 82%, rgba(244,217,140,.7), transparent 60%),
+      radial-gradient(1.5px 1.5px at 70% 86%, rgba(244,217,140,.8), transparent 60%);
+    background-size:100% 100%;
+    animation:specksFloat 18s ease-in-out infinite alternate;
+    opacity:.85;
+  }
+  @keyframes specksFloat{from{transform:translate3d(0,8px,0);}to{transform:translate3d(10px,-18px,0);}}
+  @media (prefers-reduced-motion: reduce){ .skyline .specks{animation:none;} }
+  .skyline > .wrap, .skyline > header{position:relative;z-index:1;}
+
+  /* words and controls inside the scene go light; nothing else about them changes */
+  .skyline .brand{color:#F7F5F0;}
+  .skyline nav.top a.navlink{color:rgba(247,245,240,0.78);}
+  .skyline nav.top a.navlink:hover{color:#F7F5F0;}
+  .skyline .pill{background:rgba(247,245,240,0.10);border-color:rgba(247,245,240,0.22);color:#F7F5F0;box-shadow:none;backdrop-filter:blur(6px);}
+  .skyline h1.headline{color:#F7F5F0;}
+  .skyline h1.headline em{color:var(--gold);}
+  .skyline p.lede{color:rgba(247,245,240,0.82);}
+  .skyline .btn-primary{background:var(--gold);color:#3A2E05;box-shadow:0 14px 30px -14px rgba(233,196,106,0.7);}
+  .skyline .btn-ghost{background:rgba(247,245,240,0.08);color:#F7F5F0;border-color:rgba(247,245,240,0.32);backdrop-filter:blur(6px);}
+  .skyline .hero-peek{color:var(--gold);}
+  .skyline .hero-peek:hover{color:#F4D98C;}
+  .skyline .app-notify{border-top-color:rgba(247,245,240,0.16);}
+  .skyline .app-notify p{color:rgba(247,245,240,0.78);}
+  .skyline .app-notify a{color:#F7F5F0;}
+  .skyline .notify-input{background:rgba(247,245,240,0.10);color:#F7F5F0;border-color:rgba(247,245,240,0.28);}
+  .skyline .notify-input::placeholder{color:rgba(247,245,240,0.5);}
+  .skyline .notify-msg{color:rgba(247,245,240,0.85);}
+  .skyline header.hero{padding-bottom:clamp(170px,30vw,330px);}
+  .skyline .hero-device::before{background:radial-gradient(closest-side, rgba(233,196,106,0.55), rgba(46,125,79,0.18) 60%, transparent 100%);}
+  .skyline .device{box-shadow:0 40px 80px -30px rgba(0,0,0,0.7);}
+
+  /* ---- The page below: cream, textured, with dark green and gold bands ---- */
+  section.features{position:relative;margin-top:-26px;padding-top:0;}
+  section.pocket{
+    background:
+      url("/assets/field/hills-mint.svg") bottom/100% clamp(90px,14vw,180px) no-repeat,
+      linear-gradient(180deg, transparent, var(--tint-mint) 16%, var(--tint-mint) 84%, transparent);
+    padding-bottom:clamp(100px,16vw,200px);
+  }
+  section.trust{
+    background:linear-gradient(180deg,#163A2A,#1B4332);
+    border-top:1px solid rgba(233,196,106,0.25);border-bottom:1px solid rgba(233,196,106,0.25);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  section.trust .trust-item .num{color:var(--gold);}
+  section.trust .trust-item .lbl{color:rgba(247,245,240,0.8);}
+  section.appshow{background:linear-gradient(180deg, transparent, var(--tint-gold) 18%, var(--tint-gold) 82%, transparent);}
+  section.explore{background:linear-gradient(180deg, transparent, var(--tint-mint) 20%, var(--tint-mint) 80%, transparent);}
+  footer{
+    position:relative;color:rgba(247,245,240,0.85);
+    background:
+      url("/assets/field/hills.svg") bottom/100% 150px no-repeat,
+      radial-gradient(50% 40% at 50% 100%, rgba(233,196,106,0.35), transparent 70%),
+      linear-gradient(180deg, #0B1812, #163A2A);
+    border-top:1px solid rgba(233,196,106,0.3);
+    padding-block:48px 150px;
+    margin-top:24px;
+  }
+  footer .foot-row{color:rgba(247,245,240,0.85);}
+  footer .foot-links a{color:rgba(247,245,240,0.75);}
+  footer .foot-links a:hover{color:var(--gold);}
+
+  /* ---- Interactive cards: tilt toward the cursor, a gold light that follows it, and a tap to pin ---- */
+  .card{position:relative;overflow:hidden;cursor:pointer;--mx:50%;--my:50%;--rx:0deg;--ry:0deg;outline:none;}
+  .js-reveal .grid .card.is-visible, html:not(.js-reveal) .grid .card{
+    transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0);
+    transition:transform .25s ease, box-shadow .35s ease, border-color .35s ease;
+    outline:none;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(360px circle at var(--mx) var(--my), rgba(233,196,106,0.28), transparent 60%);
+    opacity:0;transition:opacity .3s ease;
+  }
+  .card:hover::after, .card.is-active::after, .card:focus-visible::after{opacity:1;}
+  .js-reveal .grid .card.is-visible:hover, html:not(.js-reveal) .grid .card:hover{
+    transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+  }
+  .card.is-active{border-color:var(--gold);box-shadow:0 24px 40px -20px rgba(27,67,50,0.35), 0 0 0 3px rgba(233,196,106,0.35);}
+  .card:focus-visible{box-shadow:0 0 0 3px rgba(46,125,79,0.45);}
+  .card .icon{
+    width:56px;height:56px;border-radius:16px;
+    background:linear-gradient(145deg, rgba(233,196,106,0.22), rgba(46,125,79,0.12));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.6), 0 8px 18px -10px rgba(27,67,50,0.45);
+  }
+  .card .icon svg{width:40px;height:40px;display:block;}
+  .card.is-active .icon{animation:iconBounce .5s cubic-bezier(.34,1.56,.64,1);}
+  @keyframes iconBounce{0%{transform:scale(1);}50%{transform:scale(1.22) rotate(-6deg);}100%{transform:scale(1);}}
+  .card h3, .card p, .card .pocket-list{position:relative;}
+  @media (prefers-reduced-motion: reduce){
+    .js-reveal .grid .card.is-visible, .js-reveal .grid .card.is-visible:hover, .grid .card, .grid .card:hover{transform:none;}
+    .card.is-active .icon{animation:none;}
+  }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://wonda.dog/#organization", "name": "WONDA", "legalName": "WONDA APP LTD", "url": "https://wonda.dog/", "logo": "https://wonda.dog/assets/logo.png", "email": "hello@wonda.dog", "slogan": "Let them WONDA", "sameAs": ["https://www.instagram.com/wonda.app/", "https://www.facebook.com/p/WONDA-Dog-Field-Booking-61595348762014/"], "founder": {"@type": "Person", "name": "Jay Morrad"}, "foundingDate": "2026-09-24", "identifier": {"@type": "PropertyValue", "propertyID": "Companies House", "value": "17478579"}, "address": {"@type": "PostalAddress", "streetAddress": "4 Littleham Court, Littleham", "addressLocality": "Bideford", "addressRegion": "Devon", "postalCode": "EX39 5EG", "addressCountry": "GB"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Devon"}, {"@type": "AdministrativeArea", "name": "Cornwall"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://wonda.dog/#website", "url": "https://wonda.dog/", "name": "WONDA", "inLanguage": "en-GB", "publisher": {"@id": "https://wonda.dog/#organization"}}</script>
@@ -748,6 +945,8 @@
   <span class="rate-banner-cta">Claim yours &rarr;</span>
 </a>
 
+<div class="skyline">
+<div class="skyline-scene" aria-hidden="true"><div class="sun"></div><div class="specks"></div><img class="hills" src="/assets/field/hills.svg" alt=""><img class="grass" src="/assets/field/grass.svg" alt=""></div>
 <div class="wrap">
   <nav class="top">
     <a class="brand" href="/"><img src="assets/logo-64.png" width="30" height="30" alt=""> WONDA</a>
@@ -808,27 +1007,28 @@
     </div>
   </div>
 </header>
+</div><!-- /skyline -->
 
 <section class="features">
   <div class="wrap">
     <div class="grid">
-      <div class="card reveal">
-        <div class="icon">⌘</div>
+      <div class="card reveal" tabindex="0" role="button" aria-pressed="false">
+        <div class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C9A64"/><stop offset="1" stop-color="#1B4332"/></linearGradient><linearGradient id="gY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4D98C"/><stop offset="1" stop-color="#D9AD3F"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#1B4332" flood-opacity=".35"/></filter></defs><rect x="18" y="6" width="28" height="52" rx="6" fill="url(#gG)" filter="url(#sh)"/><rect x="21" y="11" width="22" height="38" rx="3" fill="#F7F5F0"/><path d="M32 18c-4.4 0-8 3.4-8 7.8 0 5.6 8 13.2 8 13.2s8-7.6 8-13.2c0-4.4-3.6-7.8-8-7.8z" fill="url(#gY)" filter="url(#sh)"/><circle cx="32" cy="25.6" r="2.8" fill="#1B4332"/><rect x="26" y="42" width="12" height="3" rx="1.5" fill="#2E7D4F"/><circle cx="32" cy="54" r="2" fill="#F7F5F0"/></svg></div>
         <h3>Browse &amp; book instantly</h3>
         <p>See real photos, fencing height and safety ratings before you book. Pick a time slot, pay securely, done.</p>
       </div>
-      <div class="card reveal">
-        <div class="icon">◆</div>
+      <div class="card reveal" tabindex="0" role="button" aria-pressed="false">
+        <div class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C9A64"/><stop offset="1" stop-color="#1B4332"/></linearGradient><linearGradient id="gY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4D98C"/><stop offset="1" stop-color="#D9AD3F"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#1B4332" flood-opacity=".35"/></filter></defs><path d="M8 52V26l10-6 10 6v26M28 52V26l10-6 10 6v26" fill="none" stroke="url(#gG)" stroke-width="3.5" stroke-linejoin="round"/><rect x="6" y="30" width="52" height="3" rx="1.5" fill="#2E7D4F"/><rect x="6" y="42" width="52" height="3" rx="1.5" fill="#2E7D4F"/><rect x="24" y="30" width="20" height="18" rx="4" fill="url(#gY)" filter="url(#sh)"/><path d="M28 30v-5a4 4 0 0 1 8 0v5" fill="none" stroke="#1B4332" stroke-width="3"/><circle cx="34" cy="38" r="2.4" fill="#1B4332"/><rect x="33" y="38" width="2" height="5" fill="#1B4332"/></svg></div>
         <h3>Private &amp; secure, always</h3>
         <p>Every field is fully enclosed and capacity-controlled, so it's never a free-for-all. Bad behaviour isn't tolerated — full stop — keeping it safe for every pup on site.</p>
       </div>
-      <div class="card reveal">
-        <div class="icon">#</div>
+      <div class="card reveal" tabindex="0" role="button" aria-pressed="false">
+        <div class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C9A64"/><stop offset="1" stop-color="#1B4332"/></linearGradient><linearGradient id="gY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4D98C"/><stop offset="1" stop-color="#D9AD3F"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#1B4332" flood-opacity=".35"/></filter></defs><rect x="30" y="30" width="4" height="30" rx="1" fill="#6B4F2A"/><path d="M18 12h28l6 8-6 8H18z" fill="url(#gG)" filter="url(#sh)"/><text x="30" y="26" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="800" font-size="13" fill="url(#gY)">#CODE</text><path d="M14 60c6-3 10-5 18-5s12 2 18 5" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round"/></svg></div>
         <h3>Walked up without booking?</h3>
         <p>Type the code posted at the field to find and book it on the spot — no need to plan ahead.</p>
       </div>
-      <div class="card reveal">
-        <div class="icon">✓</div>
+      <div class="card reveal" tabindex="0" role="button" aria-pressed="false">
+        <div class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C9A64"/><stop offset="1" stop-color="#1B4332"/></linearGradient><linearGradient id="gY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4D98C"/><stop offset="1" stop-color="#D9AD3F"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#1B4332" flood-opacity=".35"/></filter></defs><path d="M32 6l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 44.8l-15.2 8 2.9-16.9L7.4 23.9l17-2.5z" fill="url(#gY)" filter="url(#sh)"/><circle cx="46" cy="46" r="11" fill="url(#gG)" filter="url(#sh)"/><path d="M40.5 46.5l3.8 3.7 7-7.4" fill="none" stroke="#F7F5F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h3>Real, verified reviews</h3>
         <p>Only dog owners who've actually booked and visited can leave a review — no anonymous ratings, no bought reviews. Every star is from someone who was really there.</p>
       </div>
@@ -844,8 +1044,8 @@
       <p>WONDA lives on your home screen, not in a browser tab. Dog owners book in a few taps; field owners see how their field is doing wherever they are.</p>
     </div>
     <div class="grid">
-      <div class="card reveal">
-        <div class="icon">&#9673;</div>
+      <div class="card reveal" tabindex="0" role="button" aria-pressed="false">
+        <div class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C9A64"/><stop offset="1" stop-color="#1B4332"/></linearGradient><linearGradient id="gY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4D98C"/><stop offset="1" stop-color="#D9AD3F"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#1B4332" flood-opacity=".35"/></filter></defs><ellipse cx="32" cy="42" rx="11" ry="9" fill="url(#gG)" filter="url(#sh)"/><circle cx="19" cy="31" r="5" fill="url(#gG)"/><circle cx="27" cy="23" r="5" fill="url(#gG)"/><circle cx="37" cy="23" r="5" fill="url(#gG)"/><circle cx="45" cy="31" r="5" fill="url(#gG)"/><path d="M50 8c-4 0-7 3-7 6.8 0 4.9 7 11.2 7 11.2s7-6.3 7-11.2C57 11 54 8 50 8z" fill="url(#gY)" filter="url(#sh)"/><circle cx="50" cy="14.6" r="2.3" fill="#1B4332"/></svg></div>
         <h3>For dog owners</h3>
         <ul class="pocket-list">
           <li>Find fields near you on the map and book a slot in a few taps</li>
@@ -854,8 +1054,8 @@
           <li>At the gate without a booking? Type the field's code and book on the spot</li>
         </ul>
       </div>
-      <div class="card reveal">
-        <div class="icon">&#9638;</div>
+      <div class="card reveal" tabindex="0" role="button" aria-pressed="false">
+        <div class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C9A64"/><stop offset="1" stop-color="#1B4332"/></linearGradient><linearGradient id="gY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4D98C"/><stop offset="1" stop-color="#D9AD3F"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#1B4332" flood-opacity=".35"/></filter></defs><path d="M6 46c8-6 14-10 26-10s18 4 26 10v8H6z" fill="url(#gG)" filter="url(#sh)"/><g stroke="#E9C46A" stroke-width="2.5" stroke-linecap="round"><path d="M14 44v-9M24 41v-9M34 40v-9M44 41v-9M54 44v-9"/><path d="M12 38l44-4" stroke-opacity=".8"/></g><rect x="14" y="8" width="36" height="22" rx="5" fill="#F7F5F0" filter="url(#sh)"/><path d="M20 24l7-6 6 4 11-10" fill="none" stroke="url(#gG)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="12" r="3" fill="url(#gY)"/></svg></div>
         <h3>For field owners</h3>
         <ul class="pocket-list">
           <li>Your upcoming bookings, at a glance, wherever you are</li>
@@ -1046,6 +1246,34 @@
 </div>
 
 <script>
+
+(function(){
+  // Cards tilt toward the pointer and carry a gold light under it; a tap or
+  // Enter pins the card open. Skipped entirely under Reduce Motion.
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.card').forEach(function(card){
+    function move(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', (x*100).toFixed(1) + '%');
+      card.style.setProperty('--my', (y*100).toFixed(1) + '%');
+      if (!reduce){
+        card.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg');
+      }
+    }
+    function leave(){ card.style.setProperty('--rx','0deg'); card.style.setProperty('--ry','0deg'); }
+    function toggle(){
+      var on = !card.classList.contains('is-active');
+      document.querySelectorAll('.card.is-active').forEach(function(c){ c.classList.remove('is-active'); c.setAttribute('aria-pressed','false'); });
+      if (on){ card.classList.add('is-active'); card.setAttribute('aria-pressed','true'); }
+    }
+    card.addEventListener('pointermove', move);
+    card.addEventListener('pointerleave', leave);
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
+  });
+})();
 
 (function(){
   // Live count of open Founding Partner places; the static text stays if

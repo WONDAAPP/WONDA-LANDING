@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E7D4F"/><stop offset="1" stop-color="#1F5A3C"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F5A3C"/><stop offset="1" stop-color="#163A2A"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#163A2A"/><stop offset="1" stop-color="#0E1F17"/></linearGradient>
+  </defs>
+  <path d="M0,214 C180,150 330,262 560,214 C790,166 930,236 1120,192 C1260,160 1360,188 1440,168 L1440,360 L0,360 Z" fill="url(#back)"/>
+  <path d="M0,214 C180,150 330,262 560,214 C790,166 930,236 1120,192 C1260,160 1360,188 1440,168" fill="none" stroke="#E9C46A" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M0,262 C170,222 360,300 620,254 C860,212 1040,292 1250,240 C1330,220 1400,234 1440,228 L1440,360 L0,360 Z" fill="url(#mid)"/>
+  <path d="M0,304 C220,272 420,326 680,296 C930,268 1120,318 1300,292 C1370,282 1410,290 1440,286 L1440,360 L0,360 Z" fill="url(#front)"/>
+  <!-- a fence line along the front hill -->
+  <g stroke="#E9C46A" stroke-opacity=".5" stroke-width="2" stroke-linecap="round">
+    <path d="M120,296 l0,-22 M200,290 l0,-22 M280,286 l0,-22 M360,286 l0,-22 M440,290 l0,-22 M520,292 l0,-22"/>
+    <path d="M120,281 L520,278" stroke-opacity=".35"/>
+  </g>
+</svg>

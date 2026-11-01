@@ -246,3 +246,78 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offse
     .rate-banner{font-size:12.5px;padding:10px 14px;}
     .rate-banner-badge{display:none;}
   }
+
+/* ---- Meadow backdrop (draft, Nov 2026) ----
+   Depth behind the page: soft green and gold blooms that drift very slowly,
+   a faint dot grid and paper grain, and gentle tinted bands between
+   sections. Nothing in front of it — text, cards, buttons, animations —
+   is touched. Blooms stop moving under Reduce Motion. */
+:root{
+  --bg:#F6F4EC;
+  --bloom-green:rgba(46,125,79,0.24);
+  --bloom-gold:rgba(233,196,106,0.42);
+  --bloom-mint:rgba(127,204,158,0.26);
+  --grid-dot:rgba(27,67,50,0.11);
+  --tint-mint:rgba(46,125,79,0.07);
+  --tint-gold:rgba(233,196,106,0.16);
+  --glass:rgba(255,255,255,0.72);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bloom-green:rgba(127,204,158,0.13);
+    --bloom-gold:rgba(233,196,106,0.11);
+    --bloom-mint:rgba(127,204,158,0.09);
+    --grid-dot:rgba(255,255,255,0.07);
+    --tint-mint:rgba(127,204,158,0.05);
+    --tint-gold:rgba(233,196,106,0.06);
+    --glass:rgba(23,37,29,0.72);
+  }
+}
+:root[data-theme="dark"]{
+  --bloom-green:rgba(127,204,158,0.13);
+  --bloom-gold:rgba(233,196,106,0.11);
+  --bloom-mint:rgba(127,204,158,0.09);
+  --grid-dot:rgba(255,255,255,0.07);
+  --tint-mint:rgba(127,204,158,0.05);
+  --tint-gold:rgba(233,196,106,0.06);
+  --glass:rgba(23,37,29,0.72);
+}
+body{position:relative;}
+body::before{
+  content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(40% 34% at 10% 6%, var(--bloom-green), transparent 72%),
+    radial-gradient(32% 28% at 90% 12%, var(--bloom-gold), transparent 72%),
+    radial-gradient(38% 34% at 80% 80%, var(--bloom-mint), transparent 72%),
+    radial-gradient(28% 26% at 16% 88%, var(--bloom-gold), transparent 72%);
+  filter:blur(30px);
+  animation:bloomDrift 36s ease-in-out infinite alternate;
+  will-change:transform;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(var(--grid-dot) 1px, transparent 1.4px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:26px 26px, 180px 180px;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.45) 45%, rgba(0,0,0,.95));
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.45) 45%, rgba(0,0,0,.95));
+}
+@keyframes bloomDrift{
+  from{transform:translate3d(-2%,-1.5%,0) scale(1);}
+  to{transform:translate3d(2.5%,2%,0) scale(1.07);}
+}
+@media (prefers-reduced-motion: reduce){ body::before{animation:none;} }
+
+/* The field returns at the foot of every page, as on the homepage. */
+footer{
+  position:relative;color:rgba(247,245,240,0.85);
+  background:
+    url("/assets/field/hills.svg") bottom/100% 150px no-repeat,
+    radial-gradient(50% 40% at 50% 100%, rgba(233,196,106,0.35), transparent 70%),
+    linear-gradient(180deg, #0B1812, #163A2A);
+  border-top:1px solid rgba(233,196,106,0.3);
+  padding-block:48px 150px;
+  margin-top:24px;
+}
+footer .foot-row{color:rgba(247,245,240,0.85);}
+footer .foot-links a{color:rgba(247,245,240,0.75);}
+footer .foot-links a:hover{color:var(--gold);}
