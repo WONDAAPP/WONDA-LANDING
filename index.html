@@ -5,7 +5,7 @@
 <title>WONDA | Book Secure Dog Fields by the Hour in Devon &amp; Cornwall</title>
 <link rel="canonical" href="https://wonda.dog/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="WONDA is the app for booking private, securely fenced dog fields by the hour. Download it on Google Play now, iPhone coming soon. Field owners run their field from the same app, free to list.">
+<meta name="description" content="WONDA is the app for booking private, securely fenced dog fields by the hour. Download it on the App Store or Google Play. Field owners run their field from the same app, free to list.">
 <meta name="theme-color" content="#1B4332">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WONDA">
@@ -245,10 +245,10 @@
     header.hero .hero-copy, header.hero .app-notify{text-align:left;}
     .hero-grid{
       grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);
-      grid-template-areas:"copy device" "notify device";
+      grid-template-areas:"copy device";
       column-gap:48px;justify-items:stretch;align-items:center;
     }
-    .hero-copy{grid-area:copy;align-self:end;}
+    .hero-copy{grid-area:copy;align-self:center;}
     .hero-device{grid-area:device;justify-self:center;margin-top:0;}
     .hero-grid .app-notify{grid-area:notify;align-self:start;margin-inline:0;max-width:460px;}
     .hero-copy p.lede{margin-inline:0;}
@@ -934,7 +934,7 @@
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://wonda.dog/#organization", "name": "WONDA", "legalName": "WONDA APP LTD", "url": "https://wonda.dog/", "logo": "https://wonda.dog/assets/logo.png", "email": "hello@wonda.dog", "slogan": "Let them WONDA", "sameAs": ["https://www.instagram.com/wonda.app/", "https://www.facebook.com/p/WONDA-Dog-Field-Booking-61595348762014/"], "founder": {"@type": "Person", "name": "Jay Morrad"}, "foundingDate": "2026-09-24", "identifier": {"@type": "PropertyValue", "propertyID": "Companies House", "value": "17478579"}, "address": {"@type": "PostalAddress", "streetAddress": "4 Littleham Court, Littleham", "addressLocality": "Bideford", "addressRegion": "Devon", "postalCode": "EX39 5EG", "addressCountry": "GB"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Devon"}, {"@type": "AdministrativeArea", "name": "Cornwall"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://wonda.dog/#website", "url": "https://wonda.dog/", "name": "WONDA", "inLanguage": "en-GB", "publisher": {"@id": "https://wonda.dog/#organization"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "WONDA", "description": "Find and book private, securely fenced dog fields by the hour.", "operatingSystem": "Android", "applicationCategory": "LifestyleApplication", "installUrl": "https://play.google.com/store/apps/details?id=dog.wonda.app", "url": "https://wonda.dog/", "image": "https://wonda.dog/assets/logo.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@id": "https://wonda.dog/#organization"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "WONDA", "description": "Find and book private, securely fenced dog fields by the hour.", "operatingSystem": "iOS, Android", "applicationCategory": "LifestyleApplication", "installUrl": ["https://apps.apple.com/gb/app/wonda-dog-field-booking/id6823045127", "https://play.google.com/store/apps/details?id=dog.wonda.app"], "url": "https://wonda.dog/", "image": "https://wonda.dog/assets/logo.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@id": "https://wonda.dog/#organization"}}</script>
 </head>
 <body>
 
@@ -964,7 +964,7 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
     <img class="hero-logo" src="assets/logo-208.png" width="104" height="104" alt="WONDA logo">
-    <span class="pill"><span class="dot"></span> The dog field app &middot; Android now, iPhone coming soon</span>
+    <span class="pill"><span class="dot"></span> The dog field app &middot; On iPhone and Android</span>
     <h1 class="headline">Find your dog's<br><em>perfect field</em></h1>
     <p class="lede">
       WONDA is an app for your phone. Find a private, securely fenced dog field
@@ -972,6 +972,7 @@
     </p>
 
     <div class="cta-row">
+      <a class="btn btn-primary" href="https://apps.apple.com/gb/app/wonda-dog-field-booking/id6823045127">Download on the App Store</a>
       <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=dog.wonda.app">Get it on Google Play</a>
       <a class="btn btn-ghost" href="#host">Run a dog field?</a>
     </div>
@@ -989,22 +990,6 @@
       </div>
     </div>
 
-    <div class="app-notify">
-      <p>On iPhone? The WONDA app is coming to the App Store. Leave your email and we'll tell you the moment it lands. Until then you can <a class="text" href="https://wonda.expo.app">use WONDA in your browser</a>.</p>
-      <form class="notify-form" id="notifyForm" novalidate>
-        <input
-          type="email"
-          id="notifyEmail"
-          class="notify-input"
-          placeholder="you@example.com"
-          autocomplete="email"
-          aria-label="Email address"
-          required
-        >
-        <button type="submit" class="btn btn-ghost" id="notifySubmit">Notify me</button>
-      </form>
-      <p class="notify-msg" id="notifyMsg" aria-live="polite" hidden></p>
-    </div>
   </div>
 </header>
 </div><!-- /skyline -->
@@ -1369,59 +1354,6 @@
     });
   }, { threshold: 0.25 });
   vids.forEach(function(v){ io.observe(v); });
-})();
-
-(function(){
-  var form = document.getElementById('notifyForm');
-  if (!form) return;
-  var input = document.getElementById('notifyEmail');
-  var msg = document.getElementById('notifyMsg');
-  var submitBtn = document.getElementById('notifySubmit');
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  function showMsg(text, type){
-    msg.textContent = text;
-    msg.className = 'notify-msg ' + type;
-    msg.hidden = false;
-  }
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-
-    // First click just reveals the email field — it doesn't submit yet.
-    if (!form.classList.contains('expanded')){
-      form.classList.add('expanded');
-      input.focus();
-      return;
-    }
-
-    var email = input.value.trim();
-    if (!EMAIL_RE.test(email)){
-      showMsg('Enter a valid email address.', 'error');
-      return;
-    }
-    submitBtn.disabled = true;
-    var original = submitBtn.textContent;
-    submitBtn.textContent = 'Joining…';
-    fetch('https://wonda.expo.app/api/subscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email })
-    })
-      .then(function(res){ return res.json().then(function(json){ return { ok: res.ok, json: json }; }); })
-      .then(function(result){
-        if (!result.ok) throw new Error(result.json.error || 'Something went wrong.');
-        input.value = '';
-        showMsg("You're on the list — we'll email you the moment WONDA is on the App Store.", 'success');
-      })
-      .catch(function(err){
-        showMsg(err.message || 'Something went wrong. Please try again.', 'error');
-      })
-      .finally(function(){
-        submitBtn.disabled = false;
-        submitBtn.textContent = original;
-      });
-  });
 })();
 </script>
 
