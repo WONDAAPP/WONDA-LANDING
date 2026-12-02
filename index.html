@@ -694,6 +694,57 @@
   .switch-steps li{color:rgba(247,245,240,0.9);}
   .switch-card .cta-row{justify-content:flex-start;}
 
+  /* ---- Giving back ---- */
+  section.giving{padding-block:0 70px;}
+  .giving-head{max-width:680px;margin-bottom:26px;}
+  .giving-head h2{
+    font-size:clamp(24px,3.4vw,34px);
+    margin:0 0 14px;
+    letter-spacing:-0.015em;
+    line-height:1.14;
+  }
+  .giving-head p{
+    font-family:'Source Serif 4',serif;
+    color:var(--ink-muted);
+    margin:0;
+    font-size:16.5px;
+    line-height:1.62;
+  }
+  .giving-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px;}
+  @media (max-width:760px){ .giving-grid{grid-template-columns:1fr;} }
+  .giving-tile{
+    display:flex;flex-direction:column;align-items:flex-start;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:clamp(22px,3.4vw,32px);
+  }
+  .giving-tile-deep{background:var(--deep);border-color:var(--deep-edge);color:#F7F5F0;}
+  .giving-status{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;
+    color:var(--ink-muted);border:1px solid var(--border);
+  }
+  .giving-tile-deep .giving-status{color:#3A2E05;background:var(--gold);border-color:transparent;}
+  .giving-figure{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:800;font-size:clamp(56px,8vw,80px);line-height:1;letter-spacing:-0.03em;
+    color:var(--gold);
+    margin-top:20px;
+  }
+  .giving-figure small{font-size:.52em;margin-left:2px;}
+  .giving-icon{width:66px;height:66px;margin-top:22px;color:var(--accent);}
+  .giving-tile h3{font-size:19px;line-height:1.25;margin:16px 0 8px;letter-spacing:-0.01em;}
+  .giving-tile p{
+    font-family:'Source Serif 4',serif;
+    font-size:15.5px;line-height:1.58;margin:0;
+    color:var(--ink-muted);
+  }
+  .giving-tile-deep h3{color:#F7F5F0;}
+  .giving-tile-deep p{color:rgba(247,245,240,0.88);}
+  section.giving .cta-row{justify-content:flex-start;}
+
   /* ---- Footer ---- */
   footer{
     padding-block:36px 48px;
@@ -955,6 +1006,7 @@
       <a class="navlink" href="/list-your-field/">For field owners</a>
       <a class="navlink" href="/faq/">FAQ</a>
       <a class="navlink" href="/about.html">About</a>
+      <a class="navlink" href="/giving-back/">Giving back</a>
       <a class="navlink" href="/contact.html">Contact</a>
     </div>
   </nav>
@@ -1183,6 +1235,35 @@
   </div>
 </section>
 
+<section class="giving" id="giving-back">
+  <div class="wrap">
+    <div class="giving-head reveal">
+      <span class="switch-eyebrow">Giving back</span>
+      <h2>Putting something back for dogs</h2>
+      <p>Plenty of secure dog fields are run by rescue and rehoming charities, and the money from hiring them out helps pay for the dogs in their care. WONDA backs that work in two ways.</p>
+    </div>
+
+    <div class="giving-grid">
+      <div class="giving-tile giving-tile-deep reveal">
+        <span class="giving-status">Available now</span>
+        <div class="giving-figure" aria-hidden="true">0<small>%</small></div>
+        <h3>0% commission for charity-run fields</h3>
+        <p>If a registered charity runs the field, WONDA takes no commission and covers the card fees. The charity keeps its full session price.</p>
+      </div>
+      <div class="giving-tile reveal">
+        <span class="giving-status">Looking for partners</span>
+        <svg class="giving-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 54S10 41.5 10 25.5C10 18 15.8 12.5 22.6 12.5c4 0 7.4 2 9.4 5.2 2-3.2 5.4-5.2 9.4-5.2C48.2 12.5 54 18 54 25.5 54 41.5 32 54 32 54z"/><ellipse cx="32" cy="35.5" rx="5.6" ry="4.6" fill="currentColor" stroke="none"/><circle cx="23.8" cy="28.6" r="2.5" fill="currentColor" stroke="none"/><circle cx="29.2" cy="24.2" r="2.5" fill="currentColor" stroke="none"/><circle cx="34.8" cy="24.2" r="2.5" fill="currentColor" stroke="none"/><circle cx="40.2" cy="28.6" r="2.5" fill="currentColor" stroke="none"/></svg>
+        <h3>A share of our profits for dog charities</h3>
+        <p>We plan to give a percentage of WONDA&rsquo;s profits to dog charities each year, and we&rsquo;re looking for charities to work with.</p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="/giving-back/">How WONDA gives back</a>
+    </div>
+  </div>
+</section>
+
 <section class="explore">
   <div class="wrap">
     <h2>Find a secure dog field</h2>
@@ -1207,6 +1288,7 @@
         <a href="/list-your-field/#switching">Switch to WONDA</a>
         <a href="/faq/">FAQ</a>
         <a href="/about.html">About</a>
+        <a href="/giving-back/">Giving back</a>
         <a href="/contact.html">Contact</a>
         <a href="https://www.instagram.com/wonda.app/" target="_blank" rel="me noopener">Instagram</a>
         <a href="https://www.facebook.com/p/WONDA-Dog-Field-Booking-61595348762014/" target="_blank" rel="me noopener">Facebook</a>
